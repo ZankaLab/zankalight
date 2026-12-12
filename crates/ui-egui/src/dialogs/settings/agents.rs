@@ -16,12 +16,12 @@ pub(super) fn agents_tab(app: &mut LightcraftApp, ui: &mut egui::Ui, t: &Tokens)
     use craft::ui::patterns::preferences::SettingsDraft;
     use serde_json::{Value, json};
     if !app.agents.mcp_flag() {
-        // LightCraft had no agent consent of its own before the launcher's switch, so without the
+        // ZankaLight had no agent consent of its own before the launcher's switch, so without the
         // flag there is nothing to set here.
         hint(
             ui,
             t,
-            "AI apps reach the open LightCraft window once ArtCraft Launcher › Settings › AI agents is available on this computer. Until then they work with LightCraft without a window.",
+            "AI apps reach the open ZankaLight window once ArtCraft Launcher › Settings › AI agents is available on this computer. Until then they work with ZankaLight without a window.",
         );
         return;
     }
@@ -83,7 +83,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         let mut app = LightcraftApp::new(lightcraft_engine::Session::new(), crate::Services::default());
         app.agents =
-            crate::agents::Agents::new(AgentLink::new(Some(dir.clone()), "LightCraft test"), AgentSwitch::fixed(true, false), Some(dir.clone()));
+            crate::agents::Agents::new(AgentLink::new(Some(dir.clone()), "ZankaLight test"), AgentSwitch::fixed(true, false), Some(dir.clone()));
         let mut wider = app.agents.settings().clone();
         wider.read_root = "/everything".into();
 

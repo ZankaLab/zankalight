@@ -33,24 +33,24 @@ pub(crate) fn install_runtime(ctx: &egui::Context) -> Result<(), String> {
     ctx.add_plugin(crate::panels::scroll_focus::FocusWalkKeys);
     match craft::ui::install(ctx, spec) {
         Ok(()) | Err(craft::ui::InstallError::AlreadyInstalled) => Ok(()),
-        Err(error) => Err(format!("Cannot install the LightCraft UI runtime: {error}")),
+        Err(error) => Err(format!("Cannot install the ZankaLight UI runtime: {error}")),
     }
 }
 
 impl LightcraftApp {
     /// Installs the framework runtime before this context's first pass and supplies the shell's
-    /// presentation values. It does not replace LightCraft's fonts, commands or saved workspace.
+    /// presentation values. It does not replace ZankaLight's fonts, commands or saved workspace.
     pub fn install_framework(&self, ctx: &egui::Context) {
         // A host that cannot install the runtime cannot draw the app at all; `assert!` reports it,
         // since the crate denies `expect` and `panic!`.
         let installed = self.try_install_framework(ctx);
-        assert!(installed.is_ok(), "LightCraft requires the UI runtime before the first pass: {installed:?}");
+        assert!(installed.is_ok(), "ZankaLight requires the UI runtime before the first pass: {installed:?}");
     }
 
     /// A host must not report successful startup with an unsensed SDK shell or About dialog.
     pub fn try_install_framework(&self, ctx: &egui::Context) -> Result<(), String> {
         install_runtime(ctx)?;
-        // (before LightCraft's own fonts reach the context in its first pass)
+        // (before ZankaLight's own fonts reach the context in its first pass)
         theme::tell_framework_fonts(ctx);
         completion::install(ctx);
         shell::prepare(self, ctx);
@@ -577,7 +577,7 @@ impl LightcraftApp {
                 let t = self.tick_now();
                 self.ui.toast = Some((
                     crate::i18n::tr_format!(
-                        "{n} change{} saved in memory but not written to disk: {e} — LightCraft will retry",
+                        "{n} change{} saved in memory but not written to disk: {e} — ZankaLight will retry",
                         if n == 1 { "" } else { "s" },
                         n = n,
                         e = e

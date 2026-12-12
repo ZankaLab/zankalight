@@ -7,8 +7,8 @@
 //!    executable puts everything in `<exe dir>/LightCraftData`, so a copy on a USB stick leaves nothing in
 //!    `%APPDATA%`. If that folder can't be written (read-only medium, Program Files), a warning is logged
 //!    and the platform folder is used.
-//! 3. The platform convention: macOS `~/Library/Application Support/LightCraft`, Windows
-//!    `%APPDATA%\LightCraft`, Linux `$XDG_CONFIG_HOME/lightcraft` or `~/.config/lightcraft`. An empty or
+//! 3. The platform convention: macOS `~/Library/Application Support/ZankaLight`, Windows
+//!    `%APPDATA%\ZankaLight`, Linux `$XDG_CONFIG_HOME/lightcraft` or `~/.config/zankalight`. An empty or
 //!    relative `HOME`, `APPDATA` or `XDG_CONFIG_HOME` is ignored, so the folder is never under the launch
 //!    directory; with no usable one there is no settings folder.
 //!
@@ -95,9 +95,9 @@ fn config_dir_with(platform: Platform, env: impl Fn(&str) -> Option<OsString>, p
     // and on Windows `\foo` or `C:foo` would follow the current drive or its folder (#2572).
     let folder = |name: &str| env(name).filter(|dir| fully_qualified(platform, dir)).map(PathBuf::from);
     match platform {
-        Platform::Mac => folder("HOME").map(|h| h.join("Library/Application Support/LightCraft")),
-        Platform::Windows => folder("APPDATA").map(|a| a.join("LightCraft")),
-        Platform::Other => folder("XDG_CONFIG_HOME").or_else(|| folder("HOME").map(|h| h.join(".config"))).map(|c| c.join("lightcraft")),
+        Platform::Mac => folder("HOME").map(|h| h.join("Library/Application Support/ZankaLight")),
+        Platform::Windows => folder("APPDATA").map(|a| a.join("ZankaLight")),
+        Platform::Other => folder("XDG_CONFIG_HOME").or_else(|| folder("HOME").map(|h| h.join(".config"))).map(|c| c.join("zankalight")),
     }
 }
 
@@ -119,7 +119,7 @@ fn fully_qualified(platform: Platform, dir: &OsStr) -> bool {
 }
 
 /// LightCraft's per-user cache folder, for data that can be fetched or rebuilt again (map tiles):
-/// `~/Library/Caches/LightCraft` on macOS, `%LOCALAPPDATA%\LightCraft\Cache` on Windows,
+/// `~/Library/Caches/LightCraft` on macOS, `%LOCALAPPDATA%\ZankaLight\Cache` on Windows,
 /// `$XDG_CACHE_HOME/lightcraft` (else `~/.cache/lightcraft`) elsewhere. In portable mode it is
 /// `<exe dir>/LightCraftData/Cache`, so tiles stay on the portable medium too.
 pub fn cache_dir() -> Option<PathBuf> {
@@ -140,9 +140,9 @@ fn cache_dir_with(platform: Platform, env: impl Fn(&str) -> Option<OsString>, po
     let set = |name: &str| env(name).filter(|v| !v.is_empty());
     match platform {
         Platform::Mac => set("HOME").map(|h| PathBuf::from(h).join("Library/Caches/LightCraft")),
-        Platform::Windows => set("LOCALAPPDATA").map(|a| PathBuf::from(a).join("LightCraft").join("Cache")),
+        Platform::Windows => set("LOCALAPPDATA").map(|a| PathBuf::from(a).join("ZankaLight").join("Cache")),
         Platform::Other => {
-            set("XDG_CACHE_HOME").map(PathBuf::from).or_else(|| set("HOME").map(|h| PathBuf::from(h).join(".cache"))).map(|c| c.join("lightcraft"))
+            set("XDG_CACHE_HOME").map(PathBuf::from).or_else(|| set("HOME").map(|h| PathBuf::from(h).join(".cache"))).map(|c| c.join("zankalight"))
         }
     }
 }
@@ -345,10 +345,10 @@ mod config_tests {
             _ => None,
         };
         assert_eq!(cache_dir_with(Platform::Mac, env, || None), Some(PathBuf::from("/home/u/Library/Caches/LightCraft")));
-        assert_eq!(cache_dir_with(Platform::Windows, env, || None), Some(PathBuf::from("/local").join("LightCraft").join("Cache")));
+        assert_eq!(cache_dir_with(Platform::Windows, env, || None), Some(PathBuf::from("/local").join("ZankaLight").join("Cache")));
         assert_eq!(
             cache_dir_with(Platform::Other, env, || None),
-            Some(PathBuf::from("/home/u/.cache").join("lightcraft")),
+            Some(PathBuf::from("/home/u/.cache").join("zankalight")),
             "an empty XDG_CACHE_HOME is unset"
         );
         assert_eq!(
@@ -402,17 +402,17 @@ mod config_tests {
         }
         assert_eq!(
             config_dir_from(None, Platform::Windows, |name| (name == "APPDATA").then(|| OsString::from(r"C:\Roaming")), || None),
-            Some(PathBuf::from(r"C:\Roaming").join("LightCraft"))
+            Some(PathBuf::from(r"C:\Roaming").join("ZankaLight"))
         );
     }
 
     #[test]
     fn config_unset_override_keeps_platform_defaults() {
         let vars = [("HOME", "/user"), ("APPDATA", r"C:\Users\me\AppData\Roaming"), ("XDG_CONFIG_HOME", "/xdg")];
-        assert_eq!(resolve(Platform::Mac, &vars), Some(PathBuf::from("/user/Library/Application Support/LightCraft")));
-        assert_eq!(resolve(Platform::Windows, &vars), Some(PathBuf::from(r"C:\Users\me\AppData\Roaming").join("LightCraft")));
+        assert_eq!(resolve(Platform::Mac, &vars), Some(PathBuf::from("/user/Library/Application Support/ZankaLight")));
+        assert_eq!(resolve(Platform::Windows, &vars), Some(PathBuf::from(r"C:\Users\me\AppData\Roaming").join("ZankaLight")));
         assert_eq!(resolve(Platform::Other, &vars), Some(PathBuf::from("/xdg/lightcraft")));
-        assert_eq!(resolve(Platform::Other, &[("HOME", "/user")]), Some(PathBuf::from("/user/.config/lightcraft")));
+        assert_eq!(resolve(Platform::Other, &[("HOME", "/user")]), Some(PathBuf::from("/user/.config/zankalight")));
         for platform in [Platform::Mac, Platform::Windows, Platform::Other] {
             assert_eq!(resolve(platform, &[]), None);
         }
@@ -432,7 +432,7 @@ mod config_tests {
             assert_eq!(resolve(Platform::Other, &[("XDG_CONFIG_HOME", bad), ("HOME", bad)]), None, "both {bad:?}");
             assert_eq!(
                 resolve(Platform::Other, &[("XDG_CONFIG_HOME", bad), ("HOME", "/user")]),
-                Some(PathBuf::from("/user/.config/lightcraft")),
+                Some(PathBuf::from("/user/.config/zankalight")),
                 "XDG_CONFIG_HOME={bad:?} falls back to HOME"
             );
             assert_eq!(
@@ -448,7 +448,7 @@ mod config_tests {
     #[test]
     fn windows_appdata_must_be_fully_qualified() {
         for good in [r"C:\Users\me\AppData\Roaming", "D:/Data", r"\\server\share\Roaming", r"\\?\C:\Users\me\AppData\Roaming"] {
-            assert_eq!(resolve(Platform::Windows, &[("APPDATA", good)]), Some(PathBuf::from(good).join("LightCraft")), "APPDATA={good:?}");
+            assert_eq!(resolve(Platform::Windows, &[("APPDATA", good)]), Some(PathBuf::from(good).join("ZankaLight")), "APPDATA={good:?}");
         }
         for bad in [r"\foo", "/roaming", "C:foo", "C:", "c", r"\\"] {
             assert_eq!(resolve(Platform::Windows, &[("APPDATA", bad)]), None, "APPDATA={bad:?}");

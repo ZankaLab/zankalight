@@ -227,8 +227,8 @@ pub fn language() -> Locale {
 }
 
 /// The craft framework's own words (its dialogs' titles and buttons, menus, tooltips, table headers, common actions)
-/// in LightCraft's language, for the whole window: the framework reads them from the `Host` the app gives each frame
-/// (`FrameInput::host`), through craft-i18n catalogs. These are LightCraft's own catalogs, keyed by English text as
+/// in ZankaLight's language, for the whole window: the framework reads them from the `Host` the app gives each frame
+/// (`FrameInput::host`), through craft-i18n catalogs. These are ZankaLight's own catalogs, keyed by English text as
 /// the framework asks for its words ([`framework_catalogs`]). One host per language, kept: a new host is a new
 /// generation to the framework, which builds every view again. English has none, so its words stay the framework's
 /// own as before.
@@ -250,7 +250,7 @@ pub(crate) fn framework_host(language: Locale) -> Option<std::sync::Arc<craft::h
 }
 
 /// The host English frames get: no catalogs, so the framework's words stay its own, but it names the app, so the
-/// framework's `{app}` words (Settings › AI Agents: "When LightCraft is closed") don't come out blank. Kept, as
+/// framework's `{app}` words (Settings › AI Agents: "When ZankaLight is closed") don't come out blank. Kept, as
 /// [`framework_host`]'s are: a new host is a new generation.
 pub(crate) fn english_host() -> std::sync::Arc<craft::host::Host> {
     static HOST: std::sync::OnceLock<std::sync::Arc<craft::host::Host>> = std::sync::OnceLock::new();
@@ -259,15 +259,15 @@ pub(crate) fn english_host() -> std::sync::Arc<craft::host::Host> {
 }
 
 /// The application name the framework's `{app}` words stand for.
-const APP_NAME: &str = "LightCraft";
+const APP_NAME: &str = "ZankaLight";
 
 /// `language` in [`framework_catalogs`].
 pub(crate) fn framework_lang(language: Locale) -> Option<craft::i18n::Lang> {
     framework_catalogs().from_code(language.code())
 }
 
-/// LightCraft's catalogs as craft-i18n catalogs, built once: a row per translated message (a `"<context>|<source>"`
-/// key is a row of that context), and for a message that names the app ("About LightCraft") the same row with
+/// ZankaLight's catalogs as craft-i18n catalogs, built once: a row per translated message (a `"<context>|<source>"`
+/// key is a row of that context), and for a message that names the app ("About ZankaLight") the same row with
 /// `{app}` in its place, as the framework's words write it ("About {app}"). Rows craft-i18n would refuse (different
 /// placeholders, a trailing … on one side only, control characters) are left out, so they stay English rather than
 /// being logged as broken.
@@ -425,21 +425,21 @@ pub fn dropped_photos_unreadable(n: usize) -> String {
 /// (issue #260), in the UI language: the error and, when there is one, the log file to look in.
 pub fn startup_failed_message(error: &str, log_file: Option<&str>) -> (String, String) {
     let text = match log_file {
-        Some(path) => tr_format!("LightCraft could not open its window: {e}\n\nThe log file has the details: {path}", e = error, path = path),
-        None => tr_format!("LightCraft could not open its window: {e}", e = error),
+        Some(path) => tr_format!("ZankaLight could not open its window: {e}\n\nThe log file has the details: {path}", e = error, path = path),
+        None => tr_format!("ZankaLight could not open its window: {e}", e = error),
     };
-    (tr("LightCraft could not start").to_string(), text)
+    (tr("ZankaLight could not start").to_string(), text)
 }
 
-/// The title and text of the message box shown when LightCraft stopped while its window was up
+/// The title and text of the message box shown when ZankaLight stopped while its window was up
 /// (issue #1337: the window's renderer after the graphics driver reset the GPU), in the UI
 /// language: what happened and, when there is one, the log file to look in.
 pub fn stopped_message(error: &str, log_file: Option<&str>) -> (String, String) {
     let text = match log_file {
-        Some(path) => tr_format!("LightCraft stopped unexpectedly: {e}\n\nThe log file has the details: {path}", e = error, path = path),
-        None => tr_format!("LightCraft stopped unexpectedly: {e}", e = error),
+        Some(path) => tr_format!("ZankaLight stopped unexpectedly: {e}\n\nThe log file has the details: {path}", e = error, path = path),
+        None => tr_format!("ZankaLight stopped unexpectedly: {e}", e = error),
     };
-    (tr("LightCraft stopped").to_string(), text)
+    (tr("ZankaLight stopped").to_string(), text)
 }
 
 /// Whether sentence case may upper-case `c`. Georgian has no case: upper-casing Mkhedruli would

@@ -1,9 +1,7 @@
-//! Community and project links (Help menu, About dialog, top-bar Discord button).
+//! Project links (Help menu, About dialog). ZankaLight is a fork, so it links no Discord.
 
 /// The app's id in ArtCraft URLs.
 pub const APP: &str = "lightcraft";
-/// The ArtCraft community Discord.
-pub const DISCORD: &str = "https://discord.gg/artcraft";
 /// The ArtCraft website.
 pub const WEBSITE: &str = "https://getartcraft.com";
 /// This app's page on the ArtCraft website.
@@ -16,8 +14,7 @@ pub const GITHUB: &str = "https://github.com/storytold/lightcraft";
 pub const HELP: &str = "https://github.com/storytold/lightcraft/tree/main/docs";
 
 pub const LINKS: &[(&str, &str, &str)] = &[
-    ("app.help", "LightCraft Help", HELP),
-    ("app.discord", "Join the ArtCraft Discord…", DISCORD),
+    ("app.help", "ZankaLight Help", HELP),
     ("app.website", "LightCraft Website", APP_PAGE),
     ("app.github", "LightCraft on GitHub", GITHUB),
     ("app.artcraft", "ArtCraft Website", WEBSITE),

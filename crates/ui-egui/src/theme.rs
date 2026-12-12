@@ -370,14 +370,14 @@ fn installed_fonts_id() -> egui::Id {
 
 /// The framework lays its text out by what it knows of the fonts installed through it: whether a `semibold` family
 /// exists (strong text, titles and section headers draw in it, else in the regular face) and the leading face's
-/// line height (control and row heights). LightCraft installs its own definitions, which the framework never sees,
+/// line height (control and row heights). ZankaLight installs its own definitions, which the framework never sees,
 /// so its headings drew regular and its rows short. Installing the framework's default stack first records those
 /// facts: its proportional face is the same Inter, and its `semibold` family has the same name as
-/// [`FONT_SEMIBOLD`]. LightCraft's definitions then replace the stack's faces. (A framework gap: an app with its own
+/// [`FONT_SEMIBOLD`]. ZankaLight's definitions then replace the stack's faces. (A framework gap: an app with its own
 /// font definitions has no call that records them; see the port's framework-gaps.md.)
 ///
 /// Once per context, before a pass (`LightcraftApp::try_install_framework`): inside a pass the framework's install asks
-/// for the pass to be run again. LightCraft's own definitions, when they are installed already, go back at once.
+/// for the pass to be run again. ZankaLight's own definitions, when they are installed already, go back at once.
 pub fn tell_framework_fonts(ctx: &egui::Context) {
     use craft::ui::fonts::{I18nScripts, UiFonts};
     let told = egui::Id::unique("lightcraft-framework-fonts-told");
@@ -509,10 +509,10 @@ fn theme_id() -> egui::Id {
     egui::Id::unique("lightcraft-theme")
 }
 
-/// The framework theme for `kind`: the suite default with LightCraft's own colours pinned on the framework's
+/// The framework theme for `kind`: the suite default with ZankaLight's own colours pinned on the framework's
 /// surfaces, text, lines, hover and pressed fills and accent (selection, focus and text-selection looks stay the
 /// framework's: suite-wide look changes come as a group, UI522), so framework panels, docks, dialogs and controls sit in the same
-/// colours as LightCraft's own chrome (the suite default's lighter grey panels and dialogs looked like a different
+/// colours as ZankaLight's own chrome (the suite default's lighter grey panels and dialogs looked like a different
 /// app). One definition per theme for the life of the process, so the framework's token cache keeps its identity.
 pub fn framework_theme(kind: ThemeKind) -> Option<Arc<craft::theme::ThemeDef>> {
     static THEMES: std::sync::OnceLock<Vec<Option<Arc<craft::theme::ThemeDef>>>> = std::sync::OnceLock::new();
@@ -520,7 +520,7 @@ pub fn framework_theme(kind: ThemeKind) -> Option<Arc<craft::theme::ThemeDef>> {
     ThemeKind::ALL.iter().position(|&k| k == kind).and_then(|at| all.get(at)).cloned().flatten()
 }
 
-/// The dim behind a modal dialog: the window's colours at about 45%, as LightCraft's dialogs always dimmed it.
+/// The dim behind a modal dialog: the window's colours at about 45%, as ZankaLight's dialogs always dimmed it.
 pub const SCRIM_ALPHA: u8 = 140;
 
 fn build_framework_theme(kind: ThemeKind) -> Option<craft::theme::ThemeDef> {
@@ -529,7 +529,7 @@ fn build_framework_theme(kind: ThemeKind) -> Option<craft::theme::ThemeDef> {
     let t = Tokens::for_kind(kind);
     let mut theme = base.clone();
     theme.id = ThemeId::parse(&format!("lightcraft.{}", kind.id())).ok()?;
-    theme.name = format!("LightCraft {}", kind.label());
+    theme.name = format!("ZankaLight {}", kind.label());
     theme.apps.clear();
     theme.mode_seeds = ModeSeeds::default();
     theme.seeds.neutral = Rgba::from(t.chrome);
@@ -569,7 +569,7 @@ pub fn current(ctx: &egui::Context) -> Option<ThemeKind> {
 
 /// Windows only: tell the window its theme again, the first time it has focus. A first theme that
 /// reaches a focused window as it comes up changes the title's colour but not the caption's, so
-/// with LightCraft dark on a light system the title is white on a light caption (it looks blank),
+/// with ZankaLight dark on a light system the title is white on a light caption (it looks blank),
 /// and light on dark is dark on dark, until focus next moves (#3381). The same command repaints
 /// the caption once the window is up. A window that opens without focus shows the right colours
 /// from the start.
@@ -741,7 +741,7 @@ mod tests {
         assert_eq!(first_frame(true), first_frame(false) + 1);
     }
 
-    /// The framework draws its panels, docks and dialogs in LightCraft's own colours in every theme (the suite
+    /// The framework draws its panels, docks and dialogs in ZankaLight's own colours in every theme (the suite
     /// default's lighter grey looked like another app), and one definition per theme keeps the token cache's identity.
     #[test]
     fn the_framework_theme_carries_lightcraft_colours_in_every_theme() {

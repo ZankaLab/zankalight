@@ -1,9 +1,9 @@
 //! Agents in the open window. While the ArtCraft Launcher's switch (Settings › AI agents) lets agents
-//! use LightCraft, the app serves its control channel on loopback for them, with a token kept in its
+//! use ZankaLight, the app serves its control channel on loopback for them, with a token kept in its
 //! settings folder, and publishes where in `agent-connection.json` beside it; `lightcraft-cli mcp`
 //! reads that file on every tool call. When the switch turns off, the server stops and the file goes,
 //! without a restart. The link, the switch and the Settings page are the framework's
-//! (`craft::automation::agents`, `craft::automation::ui::agents`); LightCraft runs the requests
+//! (`craft::automation::agents`, `craft::automation::ui::agents`); ZankaLight runs the requests
 //! through its own control methods ([`crate::control::handle`]), the same as `--control`.
 //!
 //! `lightcraft --control` manages its own server for the whole run instead; Settings › AI Agents
@@ -19,7 +19,7 @@ use serde_json::{Value, json};
 
 use crate::control::ControlRequest;
 
-/// The id the ArtCraft Launcher's app list names LightCraft by (its catalog id).
+/// The id the ArtCraft Launcher's app list names ZankaLight by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "lightcraft";
 
 /// The agent link, the switch it follows, the agent settings and the requests of the server it runs.
@@ -67,9 +67,9 @@ impl Agents {
         self.switch.as_ref().is_some_and(AgentSwitch::mcp_flag)
     }
 
-    /// Whether the launcher's switch lets agents use LightCraft now.
+    /// Whether the launcher's switch lets agents use ZankaLight now.
     pub fn allowed(&self) -> bool {
-        // LightCraft had no agent consent of its own before the switch.
+        // ZankaLight had no agent consent of its own before the switch.
         self.switch.as_ref().is_some_and(|switch| switch.allows(false))
     }
 
@@ -85,7 +85,7 @@ impl Agents {
     pub fn set_settings(&mut self, settings: AgentSettings) -> Result<(), String> {
         match &self.settings_dir {
             Some(dir) => agent_settings::save(dir, &settings).map_err(|e| format!("couldn't save the agent settings: {e}"))?,
-            None => return Err("couldn't save the agent settings: LightCraft has no settings folder".to_string()),
+            None => return Err("couldn't save the agent settings: ZankaLight has no settings folder".to_string()),
         }
         self.settings = settings;
         Ok(())
@@ -154,7 +154,7 @@ mod tests {
         let _one = one_link_at_a_time();
         let dir = temp("switch");
         let ctx = egui::Context::default();
-        let link = AgentLink::new(Some(dir.clone()), "LightCraft test");
+        let link = AgentLink::new(Some(dir.clone()), "ZankaLight test");
         let mut agents = Agents::new(link, AgentSwitch::fixed(true, true), Some(dir.clone()));
         assert!(agents.sync(&ctx).is_empty());
         let port = agents.status().port.unwrap_or_else(|| panic!("listening while the switch allows: {:?}", agents.status()));
@@ -190,7 +190,7 @@ mod tests {
         let _one = one_link_at_a_time();
         let dir = temp("token");
         let ctx = egui::Context::default();
-        let mut agents = Agents::new(AgentLink::new(Some(dir.clone()), "LightCraft test"), AgentSwitch::fixed(true, true), Some(dir.clone()));
+        let mut agents = Agents::new(AgentLink::new(Some(dir.clone()), "ZankaLight test"), AgentSwitch::fixed(true, true), Some(dir.clone()));
         agents.sync(&ctx);
         let port = agents.status().port.unwrap_or_else(|| panic!("listening while the switch allows: {:?}", agents.status()));
         let wrong = "0".repeat(64);
@@ -214,12 +214,12 @@ mod tests {
         let _ = std::fs::remove_dir_all(dir);
     }
 
-    /// Without the suite's `AI-MCP` flag LightCraft takes no agents this way: it had no consent of
+    /// Without the suite's `AI-MCP` flag ZankaLight takes no agents this way: it had no consent of
     /// its own before the launcher's switch.
     #[test]
     fn without_the_flag_nothing_listens() {
         let dir = temp("no-flag");
-        let mut agents = Agents::new(AgentLink::new(Some(dir.clone()), "LightCraft test"), AgentSwitch::fixed(false, true), Some(dir.clone()));
+        let mut agents = Agents::new(AgentLink::new(Some(dir.clone()), "ZankaLight test"), AgentSwitch::fixed(false, true), Some(dir.clone()));
         agents.sync(&egui::Context::default());
         assert_eq!(agents.status().port, None);
         assert!(read_connection(&dir).unwrap().is_none());

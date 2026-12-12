@@ -475,7 +475,7 @@ fn copyright_status(app: &mut LightcraftApp, ui: &mut egui::Ui, current: lightcr
         ui.add_space(6.0);
         return;
     }
-    // Keep LightCraft's translated Mixed label without replacing the SDK's mixed binding.
+    // Keep ZankaLight's translated Mixed label without replacing the SDK's mixed binding.
     let words = WordRows::new().row(Word::keyed("select.mixed", MIXED), crate::i18n::tr(MIXED));
     let shown = with_env(
         ui,

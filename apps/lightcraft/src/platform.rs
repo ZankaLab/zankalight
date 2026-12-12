@@ -30,7 +30,7 @@ pub(crate) fn open_url_command(url: &str) -> std::process::Command {
 
 /// Start `cmd` (a link opener: `open`, `xdg-open`, `rundll32`) and return without waiting for it.
 /// One that can't start is an error, as before; its exit is waited for on a thread of its own, so
-/// it is reaped, and a failure is logged. Waiting on the UI thread froze LightCraft for as long as
+/// it is reaped, and a failure is logged. Waiting on the UI thread froze ZankaLight for as long as
 /// an opener that stays attached to the browser ran (some `xdg-open` set-ups do; review of #3694).
 pub(crate) fn launch(mut cmd: std::process::Command) -> Result<(), String> {
     let program = cmd.get_program().to_string_lossy().to_string();
@@ -41,7 +41,7 @@ pub(crate) fn launch(mut cmd: std::process::Command) -> Result<(), String> {
         Ok(_) => {}
     });
     if let Err(e) = waiter {
-        // the opener runs anyway; it is only not reaped until LightCraft exits
+        // the opener runs anyway; it is only not reaped until ZankaLight exits
         log::warn!("open: no thread to wait for the opener ({e})");
     }
     Ok(())

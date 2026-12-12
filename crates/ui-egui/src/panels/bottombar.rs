@@ -255,7 +255,7 @@ impl craft::ui::primitives::Glyph for SettingsGearGlyph {
     }
 }
 
-// Preserve LightCraft's flag drawings (outlined, or filled for a pick) inside the public SDK
+// Preserve ZankaLight's flag drawings (outlined, or filled for a pick) inside the public SDK
 // IconButton. This glyph has no sensing, event handling, component state or command binding.
 #[derive(craft::ui::contract::MemoProps)]
 struct FlagGlyph {

@@ -56,14 +56,14 @@ fn main() {
     }
     let mut res = winresource::WindowsResource::new();
     res.set_icon(build_channel::windows_icon_path(nightly))
-        .set("ProductName", if nightly { "LightCraft Nightly" } else { "LightCraft" })
+        .set("ProductName", if nightly { "ZankaLight Nightly" } else { "ZankaLight" })
         .set(
             "FileDescription",
-            if nightly { "LightCraft Nightly photo library and raw developer" } else { "LightCraft photo library and raw developer" },
+            if nightly { "ZankaLight Nightly photo library and raw developer" } else { "ZankaLight photo library and raw developer" },
         )
-        .set("LegalCopyright", "Copyright (c) the LightCraft authors. MIT OR Apache-2.0.")
-        .set("OriginalFilename", "lightcraft.exe")
-        .set("InternalName", "lightcraft");
+        .set("LegalCopyright", "Copyright (c) the ZankaLight authors. MIT OR Apache-2.0.")
+        .set("OriginalFilename", "zankalight.exe")
+        .set("InternalName", "zankalight");
     if nightly {
         // The Launcher verifies the PE ProductVersion against the exact feed identity, not FileVersion.
         res.set("ProductVersion", &built_version);
